@@ -5,9 +5,9 @@ export default function Footer () {
     return (
         <footer className="footer">
             <div className="social-links">
-                <a href="#">Facebook</a>
-                <a href="#">Twitter</a>
-                <a href="#">Instagram</a>
+                <a href="#"><img src="./src/assets/instagram.png" alt="" /></a>
+                <a href="#"><img src="./src/assets/facebook.png" alt="" /></a>
+                <a href="#"><img src="./src/assets/twitter.png" alt="" /></a>
             </div>
         </footer>
     );
