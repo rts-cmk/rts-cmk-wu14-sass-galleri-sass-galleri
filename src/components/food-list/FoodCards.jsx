@@ -4,8 +4,6 @@ import './FoodCards.sass';
 export default function FoodCards() {
     //Generate from api with modals for photos and recipes
 
-
-    
     return (
         <>
             <div className="food-card">
