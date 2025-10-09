@@ -1,0 +1,29 @@
+@use '../style/variables' as var
+
+.search-sec
+    display: flex
+    flex-direction: column
+    background-color: var.$main-color-background
+    padding: 10px 0
+
+    &__input
+
+        border: none
+        border-radius: 5px
+        padding: 10px
+        margin: 0 20px
+        font-size: 16px
+        color: var.$main-color-text
+        background-color: var.$search-bar-background
+        font-weight: 600
+
+        &:focus
+            outline: none
+            border-bottom: 2px solid var.$main-color-text
+
+        &::placeholder
+            color: var.$search-bar-color
+            font-weight: 600
+    &__hr
+        margin: 10px 0 0 0
+        border: 1px solid var.$search-bar-background
