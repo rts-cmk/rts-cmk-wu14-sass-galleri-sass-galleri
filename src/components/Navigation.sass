@@ -1,4 +1,5 @@
 @use '../style/variables' as var
+@use '../style/mixins'
 
 .sec-navigation
 
@@ -36,3 +37,14 @@
 
             &:hover
                 color: var.$main-color-text
+
+.burger-menu
+    background: none
+    border: none
+    cursor: pointer
+    display: none
+    svg
+        width: 28px
+        height: 28px
+    &.active svg
+        fill: #555
