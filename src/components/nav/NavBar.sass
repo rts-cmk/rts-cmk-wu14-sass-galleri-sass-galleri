@@ -4,24 +4,30 @@
 .nav-header
     display: flex
     justify-content: space-between
-    align-items: center
+    align-items: flex-end
     padding: 0 20px
     margin-bottom: 20px
+    margin-top: -90px
+    margin-left: 0
 
     &__burger
         display: none
-        background: none
-        border: none
+        background-color: #cccccc16
+        border: 2px solid #cccccc3d
+        border-radius: 4px
         cursor: pointer
         padding: 10px
         flex-direction: column
+        justify-content: flex-end
+        align-items: flex-start
         gap: 5px
         z-index: 101
+        transition: border-color 0.3s ease
 
         &-line
             width: 25px
             height: 2px
-            background-color: #333
+            background-color: #3333335e
             transition: all 0.3s ease
             border-radius: 2px
 
@@ -54,6 +60,10 @@
         font-weight: bold
         margin-left: -13px
 
+    a
+        text-decoration: none
+        color: inherit
+
 // Navigation bar
 .nav-bar
     display: flex
@@ -71,6 +81,7 @@
     font-weight: 400
     list-style: none
     flex-wrap: wrap
+    margin-left: 230px
 
     li
         color: #666
@@ -142,13 +153,18 @@
 @include nb.phone
     .nav-header
         padding: 0 12px
-        margin-bottom: 10px
+        
 
         &__burger
             display: flex
+            
 
     .title-main
         font-size: 2rem
+        margin-left: 0
+        .title-logo-part-two
+            margin-left: -2px
+             
 
     .nav-bar
         display: none
@@ -161,6 +177,8 @@
         z-index: 100
         padding: 20px
         animation: slideDown 0.3s ease
+        margin-left: -20px
+
 
         &--mobile-open
             display: block

@@ -56,9 +56,10 @@ export default function NavBar({ onCategorySelect }) {
     return (
         <>
             <div className="nav-header">
-                <h1 className='title-main'>
+                <h1 className='title-main'><a href="#">
                     <span className='title-logo-part-one'>FO</span>
                     <span className='title-logo-part-two'>ODIE</span>
+                    </a>
                 </h1>
                 
                 {/* Burger menu button for mobile */}
