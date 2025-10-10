@@ -1,2 +1,17 @@
-$input-color : rgb(243, 243, 243);
+//Stying
+$input-color : #f1f1f1;
 $font-stack: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+// Responsiv
+$breakpoints: (
+  sm: 375px,
+  md: 678px,
+  lg: 1200px,
+);
+@mixin mq($key) {
+  $size: map-get($breakpoints, $key);
+
+  @media only screen and (max-width: $size) {
+    @content;
+  }
+}

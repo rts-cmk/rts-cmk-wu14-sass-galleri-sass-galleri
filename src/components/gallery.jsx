@@ -1,45 +1,55 @@
 import { useState, useEffect } from "react";
 
 export default function Gallery() {
-  const [data, setData] = useState(null);
-  const Url = "../img.json";
+  const [data, setData] = useState([]);
+  const [filter, setFilter] = useState("All");
 
   useEffect(() => {
-    async function fetching() {
-      const res = await fetch(Url);
-      const dataImg = await res.json();
-      setData(dataImg);
-    }
-    fetching();
+    fetch("/img.json")
+      .then((res) => res.json())
+      .then((info) => setData(info));
   }, []);
 
-  if (!data) return <h1>Loading...</h1>;
-
-  function filterImages(category) {
-    console.log(category);
-    
-  }
+  const filteredData =
+    filter === "All"
+      ? data
+      : data.filter(
+          (item) => item.category.toLowerCase() === filter.toLowerCase()
+        );
 
   return (
-    <>
-      <nav className="nav-links">
-        <ul>
-          <li onClick={() => filterImages("all")}>All</li>
-          <li onClick={() => filterImages("Lifestyle")}>Lifestyle</li>
-          <li onClick={() => filterImages("Food")}>Food</li>
-          <li onClick={() => filterImages("Home")}>Home</li>
-          <li onClick={() => filterImages("Travel")}>Travel</li>
-          <li onClick={() => filterImages("More")}>More</li>
-        </ul>
+    <div className="gallery">
+      <nav className="gallery__filters">
+        <button onClick={() => setFilter("All")}>All</button>
+        <button onClick={() => setFilter("Lifestyle")}>Lifestyle</button>
+        <button onClick={() => setFilter("Food")}>Food</button>
+        <button onClick={() => setFilter("Home")}>Home</button>
+        <button onClick={() => setFilter("Travel")}>Travel</button>
+
+        <select
+          onChange={(e) => setFilter(e.target.value)}
+          className="gallery__select"
+        >
+          <option value="All">All</option>
+          <option value="Lifestyle">Lifestyle</option>
+          <option value="Food">Food</option>
+          <option value="Home">Home</option>
+          <option value="Travel">Travel</option>
+
+        </select>
       </nav>
 
-      <ul className="griddy">
-        {data.map((card) => (
-          <li key={card.id}>
-            <img src={`../${card.img}`} alt={card.title} />
-          </li>
-        ))}
-      </ul>
-    </>
+      {!data.length ? (
+        <h2>Loading...</h2>
+      ) : (
+        <ul className="gallery__grid">
+          {filteredData.map((item) => (
+            <li key={item.id}>
+              <img src={`../${item.img}`} alt={item.title} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
