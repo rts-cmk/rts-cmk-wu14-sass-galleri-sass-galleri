@@ -1,23 +1,32 @@
 import React from 'react';
 import './FoodCards.sass';
 
-export default function FoodCards() {
-    //Generate from api with modals for photos and recipes
+export default function FoodCards({ meals, onCardClick }) {
+    if (!meals || meals.length === 0) {
+        return <div className="food-cards__empty">No recipes found. Try a different search!</div>;
+    }
 
     return (
-        <>
-            <div className="food-card">
-                <img className='food-pic' src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Food 1" />
-            </div>
-            <div className="food-card">
-                <img className='food-pic' src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Food 2" />
-            </div>
-            <div className="food-card">
-                <img className='food-pic' src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Food 3" />
-            </div>
-            <div className="food-card">
-                <img className='food-pic' src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Food 4" />
-            </div>
-        </>
+        <div className="food-cards">
+            {meals.map((meal) => (
+                <div 
+                    key={meal.idMeal} 
+                    className="food-card"
+                    onClick={() => onCardClick(meal)}
+                >
+                    <img 
+                        className='food-card__image' 
+                        src={meal.strMealThumb} 
+                        alt={meal.strMeal} 
+                    />
+                    <div className="food-card__overlay">
+                        <h3 className="food-card__title">{meal.strMeal}</h3>
+                        {meal.strCategory && (
+                            <span className="food-card__category">{meal.strCategory}</span>
+                        )}
+                    </div>
+                </div>
+            ))}
+        </div>
     );
 }
