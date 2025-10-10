@@ -1,0 +1,209 @@
+@use '/Users/sebastiankoster/sass-galleri-kosterseb/src/sass/_media-query-phones.sass' as nb
+
+// Header with title and burger
+.nav-header
+    display: flex
+    justify-content: space-between
+    align-items: flex-end
+    padding: 0 20px
+    margin-bottom: 20px
+    margin-top: -90px
+    margin-left: 0
+
+    &__burger
+        display: none
+        background-color: #cccccc16
+        border: 2px solid #cccccc3d
+        border-radius: 4px
+        cursor: pointer
+        padding: 10px
+        flex-direction: column
+        justify-content: flex-end
+        align-items: flex-start
+        gap: 5px
+        z-index: 101
+        transition: border-color 0.3s ease
+
+        &-line
+            width: 25px
+            height: 2px
+            background-color: #3333335e
+            transition: all 0.3s ease
+            border-radius: 2px
+
+            &.open:nth-child(1)
+                transform: rotate(45deg) translate(7px, 7px)
+
+            &.open:nth-child(2)
+                opacity: 0
+
+            &.open:nth-child(3)
+                transform: rotate(-45deg) translate(7px, -7px)
+
+// Main title
+.title-main
+    font-size: 3.5rem
+    color: #333
+    margin: 0
+    font-family: 'Arial', sans-serif
+    margin-top: 100px
+    margin-left: 250px
+    padding: 5px
+    
+    .title-logo-part-one
+        color: #ff6347
+        font-weight: bold
+        margin-right: -13px
+        
+    .title-logo-part-two
+        color: #4caf50
+        font-weight: bold
+        margin-left: -13px
+
+    a
+        text-decoration: none
+        color: inherit
+
+// Navigation bar
+.nav-bar
+    display: flex
+    align-items: center
+    padding: 0 20px
+
+    &--mobile-open
+        display: flex
+
+.nav-links
+    display: flex
+    gap: 2rem
+    font-family: 'Arial', sans-serif
+    font-weight: 400
+    list-style: none
+    flex-wrap: wrap
+    margin-left: 230px
+
+    li
+        color: #666
+        text-decoration: none
+        font-size: 1rem
+        list-style: none
+        cursor: pointer
+        transition: color 0.2s ease
+        position: relative
+
+        &:hover
+            color: #333
+
+    // Dropdown styles
+    &__dropdown
+        position: relative
+
+        &-trigger
+            display: flex
+            align-items: center
+            gap: 6px
+            cursor: pointer
+
+        &-icon
+            transition: transform 0.3s ease
+
+            &.rotate
+                transform: rotate(180deg)
+
+        &-menu
+            position: absolute
+            top: calc(100% + 12px)
+            left: 0
+            background: white
+            border-radius: 8px
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15)
+            padding: 8px 0
+            min-width: 200px
+            z-index: 100
+            animation: slideDown 0.2s ease
+
+        &-item
+            padding: 12px 20px
+            cursor: pointer
+            transition: background-color 0.2s
+            font-size: 0.95rem
+            color: #333
+
+            &:hover
+                background-color: #f5f5f5
+
+@keyframes slideDown
+    from
+        opacity: 0
+        transform: translateY(-10px)
+    to
+        opacity: 1
+        transform: translateY(0)
+
+// Tablet responsive
+@media (max-width: 900px)
+    .title-main
+        font-size: 2.5rem
+
+    .nav-links
+        gap: 1.5rem
+
+// Phone responsive
+@include nb.phone
+    .nav-header
+        padding: 0 12px
+        
+
+        &__burger
+            display: flex
+            
+
+    .title-main
+        font-size: 2rem
+        margin-left: 0
+        .title-logo-part-two
+            margin-left: -2px
+             
+
+    .nav-bar
+        display: none
+        position: fixed
+        top: 80px
+        left: 0
+        right: 0
+        background: white
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)
+        z-index: 100
+        padding: 20px
+        animation: slideDown 0.3s ease
+        margin-left: -20px
+
+
+        &--mobile-open
+            display: block
+
+    .nav-links
+        flex-direction: column
+        gap: 0
+        width: 100%
+
+        li
+            padding: 15px 0
+            border-bottom: 1px solid #f0f0f0
+            font-size: 1.1rem
+
+            &:last-child
+                border-bottom: none
+
+        &__dropdown
+            &-menu
+                position: static
+                box-shadow: none
+                padding: 10px 0 0 20px
+                margin-top: 10px
+                background: #f8f8f8
+                border-radius: 8px
+
+            &-item
+                padding: 10px 16px
+                font-size: 0.95rem

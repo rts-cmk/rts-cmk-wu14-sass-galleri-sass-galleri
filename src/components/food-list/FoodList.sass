@@ -1,0 +1,195 @@
+@use '/Users/sebastiankoster/sass-galleri-kosterseb/src/sass/_media-query-phones.sass' as fl
+
+.food-list
+    max-width: 1400px
+    margin: 0 auto
+    padding: 20px
+
+    &__loading
+        text-align: center
+        padding: 60px 20px
+        font-size: 1.2rem
+        color: #999
+
+// Modal styless
+.modal
+    position: fixed
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    background: rgba(0, 0, 0, 0.85)
+    display: flex
+    align-items: center
+    justify-content: center
+    z-index: 1000
+    padding: 20px
+    overflow-y: auto
+
+    &__content
+        background: white
+        border-radius: 16px
+        max-width: 900px
+        width: 100%
+        max-height: 90vh
+        overflow-y: auto
+        position: relative
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3)
+
+    &__close
+        position: absolute
+        top: 16px
+        right: 16px
+        background: white
+        border: none
+        border-radius: 50%
+        width: 40px
+        height: 40px
+        font-size: 28px
+        display: flex
+        align-items: center
+        justify-content: center
+        cursor: pointer
+        z-index: 10
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2)
+        transition: transform 0.2s
+
+        &:hover
+            transform: scale(1.1)
+
+    &__body
+        display: grid
+        grid-template-columns: 1fr 1fr
+        gap: 0
+
+    &__image-container
+        position: relative
+        overflow: hidden
+
+    &__image
+        width: 100%
+        height: 100%
+        object-fit: cover
+        border-radius: 16px 0 0 16px
+
+    &__info
+        padding: 40px
+        overflow-y: auto
+
+    &__title
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+        font-size: 2rem
+        margin-bottom: 16px
+        color: #333
+        font-weight: 700
+
+    &__tags
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+        display: flex
+        gap: 8px
+        margin-bottom: 24px
+        flex-wrap: wrap
+
+    &__tag
+        background: #f0f0f0
+        padding: 6px 14px
+        border-radius: 20px
+        font-size: 0.85rem
+        color: #666
+        font-weight: 500
+
+    &__section
+        margin-bottom: 28px
+
+        h3
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+            font-size: 1.3rem
+            margin-bottom: 12px
+            color: #333
+            font-weight: 600
+
+    &__ingredients
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+        list-style: none
+        display: grid
+        grid-template-columns: 1fr 1fr
+        gap: 10px
+
+        li
+            font-size: 0.95rem
+            color: #555
+            padding: 6px 0
+            border-bottom: 1px solid #f0f0f0
+
+            &:last-child
+                border-bottom: none
+
+    &__instructions
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+        font-size: 0.95rem
+        line-height: 1.7
+        color: #555
+
+    &__video-link
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+        display: inline-block
+        background: #ff0000
+        color: white
+        padding: 12px 24px
+        border-radius: 2px
+        text-decoration: none
+        font-weight: 600
+        transition: background 0.3s
+        font-size: 0.95rem
+
+        &:hover
+            background: #cc0000
+
+// Responsive for tablets
+@media (max-width: 900px)
+    .modal
+        &__body
+            grid-template-columns: 1fr
+
+        &__image
+            border-radius: 16px 16px 0 0
+            max-height: 300px
+
+        &__info
+            padding: 32px
+
+        &__ingredients
+            grid-template-columns: 1fr
+
+// Responsive for phones
+@include fl.phone
+    .food-list
+        padding: 12px
+
+    .modal
+        padding: 10px
+
+        &__content
+            max-height: 95vh
+            border-radius: 12px
+
+        &__close
+            width: 36px
+            height: 36px
+            font-size: 24px
+
+        &__info
+            padding: 24px
+
+        &__title
+            font-size: 1.5rem
+
+        &__section h3
+            font-size: 1.1rem
+
+        &__ingredients
+            grid-template-columns: 1fr
+            gap: 8px
+
+            li
+                font-size: 0.9rem
