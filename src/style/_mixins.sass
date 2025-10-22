@@ -1,0 +1,39 @@
+@media (max-width: 1200px)
+  .gallery
+    column-count: 4 !important
+
+@media (max-width: 900px)
+  .gallery
+    column-count: 3 !important
+
+@media (max-width: 700px)
+  .gallery
+    column-count: 2 !important
+
+@media (max-width: 500px)
+    .gallery
+        column-count: 1 !important
+    .burger-menu
+        margin-left: 20px
+        display: block
+    .sec-navigation_nav
+        position: absolute
+        top: 23%
+        left: 0
+        width: 100%
+        background: #fff
+        border-top: 1px solid #ddd
+        transform: translateY(-100%)
+        padding: 10px
+        opacity: 0
+        visibility: hidden
+        transition: all 0.3s ease
+
+    .sec-navigation_ul
+        flex-direction: column
+        padding: 1rem 0
+
+    .sec-navigation_nav.open
+        transform: translateY(0)
+        opacity: 1
+        visibility: visible
