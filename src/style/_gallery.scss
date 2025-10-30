@@ -1,0 +1,67 @@
+@use "variables" as *;
+
+.gallery {
+  padding: 10px 15px;
+  .gallery__filters {
+    margin: 0 0 20px 100px;
+    display: flex;
+    gap: 15px;
+    @include mq(md) {
+      margin: 0 0 20px 0;
+    }
+    button {
+      font-weight: 500;
+      font-size: 15px;
+      color: gray;
+      background-color: rgba(255, 255, 255, 0);
+      border: none;
+      @include mq(sm) {
+        display: none;
+      }
+    }
+    button:hover {
+      color: black;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .gallery__select {
+      width: 65px;
+      border: none;
+      color: gray;
+      font-size: 15px;
+      font-weight: 500;
+      display: none;
+      @include mq(sm) {
+        display: flex;
+      }
+      button {
+        display: flex;
+      }
+    }
+  }
+
+  .gallery__grid {
+    list-style: none;
+    column-count: 5;
+    @include mq(md) {
+      column-count: 2;
+    }
+    @include mq(sm) {
+      column-count: 1;
+    }
+
+    li {
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 0 10px;
+    }
+    img {
+      transition: transform 0.25s ease-in-out;
+      width: 100%;
+    }
+    img:hover {
+      transform: scale(1.1);
+    }
+  }
+}

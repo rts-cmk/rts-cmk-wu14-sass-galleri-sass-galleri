@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "img": "big-lake.jpg",
+    "title": "big lake",
+    "category": "travel"
+  },
+  {
+    "id": 2,
+    "img": "boat-mountains.jpg",
+    "title": "boat mountains",
+    "category": "travel"
+  },
+  {
+    "id": 3,
+    "img": "coffee-sigma.jpg",
+    "title": "coffee sigma",
+    "category": "food"
+  },
+  {
+    "id": 4,
+    "img": "desert.jpg",
+    "title": "desert",
+    "category": "travel"
+  },
+  {
+    "id": 5,
+    "img": "flight2.jpg",
+    "title": "flight2",
+    "category": "travel"
+  },
+  {
+    "id": 6,
+    "img": "travel-friends.jpg",
+    "title": "travel friends",
+    "category": "lifestyle"
+  },
+  {
+    "id": 7,
+    "img": "globes.jpg",
+    "title": "globes",
+    "category": "travel"
+  },
+  {
+    "id": 8,
+    "img": "house.jpg",
+    "title": "house",
+    "category": "home"
+  },
+  {
+    "id": 9,
+    "img": "house2.jpg",
+    "title": "house2",
+    "category": "home"
+  },
+  {
+    "id": 10,
+    "img": "mansion.jpg",
+    "title": "mansion",
+    "category": "home"
+  },
+  {
+    "id": 11,
+    "img": "meditation.jpg",
+    "title": "meditation",
+    "category": "lifestyle"
+  },
+  {
+    "id": 12,
+    "img": "pan-frances.jpg",
+    "title": "pan frances",
+    "category": "food"
+  },
+  {
+    "id": 13,
+    "img": "redhouser.jpg",
+    "title": "redhouser",
+    "category": "home"
+  },
+  {
+    "id": 14,
+    "img": "stue.jpg",
+    "title": "stue",
+    "category": "hoe"
+  },
+  {
+    "id": 15,
+    "img": "tacos.jpg",
+    "title": "tacos",
+    "category": "food"
+  },
+  {
+    "id": 16,
+    "img": "tacos2.jpg",
+    "title": "tacos2",
+    "category": "food"
+  },
+  {
+    "id": 17,
+    "img": "fligt.jpg",
+    "title": "flight",
+    "category": "travel"
+  },
+  {
+    "id": 18,
+    "img": "beach-plane.jpg",
+    "title": "beach plane",
+    "category": "travel"
+  }
+]
